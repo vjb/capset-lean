@@ -1,6 +1,7 @@
 # capset-lean
 
 Small programs search for large cap sets, a separate checker tries to break each result, and Lean 4, a math proof checker, proves the winner is valid.
+In dimensions 1 to 4, Lean also proves that nothing larger exists.
 
 A cap set is a collection of points with no three on a line. The points live on a grid with only three positions in
 each direction, 0, 1 and 2, where walking off one side brings you back on the other. In two dimensions the largest
@@ -74,6 +75,25 @@ The searches, the checks and the Lean proofs are all real runs, and their raw ou
 language model can also write the programs, but that part has never been run: its tests use a stand-in, and none of
 the results come from it.
 
+## Why nothing is larger in dimension 4
+
+In the card game SET, 20 is the most cards you can lay out without a set among them. A card has four features with
+three choices each, so the deck is the four-dimensional grid and a set is a line.
+[`Maximum.lean`](lean/CapSet/Maximum.lean) proves the 20, by counting and not by trying every layout.
+
+Suppose there were 21 points with no line.
+
+1. There are 40 ways to cut the grid into three parallel slices. Each slice is a three-dimensional grid, so it holds
+   at most 9 of the points.
+2. Any two points share a slice in 13 of the 40 cuts, and any three in 4 of them. That fixes the totals of the squares
+   and the cubes of the slice sizes.
+3. Those totals leave only two ways a cut can split the points: 7 + 7 + 7 or 9 + 9 + 3.
+4. To reach the total of the squares, 17½ of the 40 cuts would have to be 9 + 9 + 3. Half a cut is impossible, so 21
+   points are too.
+
+Dimensions 2 and 3 need only the pairs. The argument is Davis and Maclagan's, credited below; the Lean proof was written
+for this project.
+
 ## Tests
 
 ```sh
@@ -84,8 +104,8 @@ The tests that run Lean are skipped if Lean isn't installed.
 
 ## Limits
 
-- Lean proves that each set is valid. It does not prove that no larger one exists; the known best sizes come from
-  published papers.
+- Lean proves that each set is valid, and that nothing larger exists in dimensions 1 to 4. In dimensions 5 and 6 the
+  known best sizes come from published papers.
 - Nothing here is a new discovery.
 - The program language is small, and the search seems stuck at 42 points in dimension 5 and 96 in dimension 6.
 
@@ -100,5 +120,8 @@ Romera-Paredes et al., [Mathematical discoveries from program search with large 
 models](https://www.nature.com/articles/s41586-023-06924-6), *Nature* 625, 2023. This is a small independent version
 and uses none of its code. The 112-point set is from Fred Tyrrell, [New lower bounds for cap
 sets](https://arxiv.org/abs/2209.10045), 2023, which credits Calderbank and Fishburn, and Edel.
+
+The counting argument for dimensions 3 and 4 is from Benjamin Lent Davis and Diane Maclagan, [The Card Game
+SET](https://doi.org/10.1007/BF02984846), *The Mathematical Intelligencer* 25, 2003.
 
 MIT licence, see [LICENSE](LICENSE).

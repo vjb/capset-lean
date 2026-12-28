@@ -16,3 +16,8 @@ two seconds. The proof that the check is right was redone for the new version
 the code that reads programs counted levels differently, so a mutated program could pass one and be refused by the
 other. Running thousands of random changes through both found it at once. That test is
 `test_mutations_always_stay_inside_the_language` in [`tests/test_language.py`](tests/test_language.py).
+
+**Let the maths do the work before the computer does.** Trying every set of 21 points in dimension 4 is hopeless. A
+counting argument from a 2003 paper needs only a few small checks, none over more than a few thousand cases, and Lean
+accepts the whole file in about six seconds. A second short argument turned the count of triples into four counts of
+pairs, so Lean never has to list triples at all. See [`Maximum.lean`](lean/CapSet/Maximum.lean).

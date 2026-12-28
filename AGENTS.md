@@ -14,6 +14,7 @@ code, and proves the result valid in Lean 4.
 | `capset/experiment.py` | Runs the comparison and saves raw results |
 | `checker/check.py` | The independent checker |
 | `lean/CapSet/Basic.lean` | The definition, the Lean check, and the proof that the check is right |
+| `lean/CapSet/Maximum.lean` | The proof that nothing larger exists in dimensions 1 to 4, written by hand |
 | `lean/CapSet/Results/` | One generated proof per dimension |
 | `results/` | Raw output of real runs |
 
@@ -35,8 +36,8 @@ Python 3.10 or newer, no packages needed. Lean's version is pinned in `lean/lean
 - Never hand-edit files in `results/` or `lean/CapSet/Results/`. Make new ones with the commands above. A new
   comparison goes in a new file, run from committed code.
 - The table in the README is the output of `python -m capset summary results/compare-2000.jsonl`. A test compares them.
-- The project proves that a set is valid. Don't write that it proves nothing larger exists, or that it found
-  anything new.
+- The project proves that each set is valid, and that nothing larger exists in dimensions 1 to 4. Don't write that it
+  proves the maximum in dimensions 5 or 6, or that it found anything new.
 
 ## Making a change
 

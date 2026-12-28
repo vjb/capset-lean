@@ -1,0 +1,53 @@
+{"started": "2026-12-28T16:20:40+00:00", "command": "python -m capset certify --out results/lean-new.txt", "commit": "ea261e8cb6981a80b2a15bc4c303dbcc0da0a9ec", "uncommitted_code": false, "python": "3.13.18", "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"}
+
+== broken example, hidden line: REFUSED in 1.1s
+/tmp/tmpkl2i_hlj/hidden_line.lean:15:24: error: Tactic `decide` proved that the proposition
+  check 2 4 points_2_4 = true
+is false
+'CapSet.capSet_2_4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== broken example, duplicate point: REFUSED in 0.4s
+/tmp/tmpkl2i_hlj/duplicate_point.lean:15:24: error: Tactic `decide` proved that the proposition
+  check 2 5 points_2_5 = true
+is false
+'CapSet.capSet_2_5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== broken example, false size: REFUSED in 0.3s
+/tmp/tmpkl2i_hlj/false_size.lean:15:24: error: Tactic `decide` proved that the proposition
+  check 2 5 points_2_5 = true
+is false
+'CapSet.capSet_2_5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== broken example, wrong dimension: REFUSED in 0.4s
+/tmp/tmpkl2i_hlj/wrong_dimension.lean:15:24: error: Tactic `decide` proved that the proposition
+  check 1 4 points_1_4 = true
+is false
+'CapSet.capSet_1_4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CapSet/Results/N1.lean: ACCEPTED in 0.4s
+'CapSet.capSet_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Results/N2.lean: ACCEPTED in 0.4s
+'CapSet.capSet_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Results/N3.lean: ACCEPTED in 0.4s
+'CapSet.capSet_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Results/N4.lean: ACCEPTED in 0.4s
+'CapSet.capSet_4_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Results/N5.lean: ACCEPTED in 0.5s
+'CapSet.capSet_5_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Results/N6.lean: ACCEPTED in 2.1s
+'CapSet.capSet_6_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Published/N6.lean: ACCEPTED in 2.6s
+'CapSet.capSet_6_112' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CapSet/Maximum.lean: ACCEPTED in 2.8s
+'CapSet.maximum_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSet.maximum_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSet.maximum_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSet.maximum_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
