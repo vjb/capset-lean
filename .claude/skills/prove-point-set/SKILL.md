@@ -31,7 +31,7 @@ Expect `OK: <k> points in dimension <n>, no three on a line`.
 
 1. Add the construction or loader (returning `list[str]`) in `capset/published.py` and register `LEAN_DIR / "CapSet" / "Published" / "<Name>.lean"` in `write_proofs()` in `capset/prove.py`, calling:
    ```python
-   lean_source(n, len(pts), pts, f"NOT found by the search. Published: { citation }.")
+   lean_source(n, len(pts), pts, f"NOT found by the search. Published: {citation}.")
    ```
    `lean_source` sorts points by `code(p)` (`sum(int(d) * 3**i)` — coordinate `0` is `3^0`, required by `increasing` in `Basic.lean`) and emits `isCapSet_of_check (by decide +kernel)` plus `#print axioms`.
 2. Generate the `.lean` file and add `import CapSet.Published.<Name>` to `lean/CapSet.lean`:
