@@ -15,7 +15,7 @@ they came out. The first line of each gives the date, the command and the exact 
 | Candidate programs can't run Python or work without limit | [`tests/test_language.py`](../tests/test_language.py) | `python -m unittest tests.test_language` |
 | Lean's check says yes exactly when the points are a cap set of that size | `check_iff` in [`Basic.lean`](../lean/CapSet/Basic.lean), against the definitions `IsLine` and `IsCapSet` at the top of the file | `cd lean && lake build` |
 | Lean accepts the best evolved set in each dimension and the published 112-point set | [`lean-4.34.1.txt`](../results/lean-4.34.1.txt), 28 December 2026 | `cd lean && lake build` |
-| Nothing larger than 2, 4, 9 or 20 points exists in dimensions 1 to 4 | `maximum_1` to `maximum_4` at the end of [`Maximum.lean`](../lean/CapSet/Maximum.lean). `IsMaximum` says both that a set of that size exists and that no cap set is larger | `cd lean && lake build`, or `python -m unittest tests.test_lean`, which also checks that a wrong maximum is refused |
+| Nothing larger than 2, 4, 9 or 20 points exists in dimensions 1 to 4 | `maximum_1` to `maximum_4` at the end of [`Maximum.lean`](../lean/CapSet/Maximum.lean). `IsMaximum` says both that a set of that size exists and that no cap set is larger. Lean's output: the last entry of [`lean-4.34.1-maximum.txt`](../results/lean-4.34.1-maximum.txt), 28 December 2026 | `cd lean && lake build`, or `python -m unittest tests.test_lean`, which also checks that a wrong maximum is refused |
 | Lean refuses the broken examples | The first four entries of the same file; [`Broken.lean`](../lean/CapSet/Broken.lean) proves three of them are not cap sets | `python -m unittest tests.test_lean` |
 
 ## What the Lean proofs rest on
