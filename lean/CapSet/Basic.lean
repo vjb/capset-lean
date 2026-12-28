@@ -40,8 +40,16 @@ def increasing : List Nat → Bool
   | [] => true
   | a :: l => l.all (fun b => Nat.blt a b) && increasing l
 
-def noLine (n : Nat) (S : List Nat) : Bool :=
-  S.all fun a => S.all fun b => Nat.ble b a || !(S.contains (third n a b))
+/-- The whole set as one number: bit `c` is 1 when `c` is in the list. Looking up a point is then a
+single step for the kernel, where searching the list needed too much memory in dimension 6. -/
+def mask : List Nat → Nat
+  | [] => 0
+  | c :: l => 2 ^ c ||| mask l
+
+def noLineIn (n : Nat) (S : List Nat) (m : Nat) : Bool :=
+  S.all fun a => S.all fun b => Nat.ble b a || !(m.testBit (third n a b))
+
+def noLine (n : Nat) (S : List Nat) : Bool := noLineIn n S (mask S)
 
 def check (n size : Nat) (S : List Nat) : Bool :=
   S.length == size && S.all (fun c => Nat.blt c (3 ^ n)) && increasing S && noLine n S
@@ -158,21 +166,35 @@ theorem increasing_iff (S : List Nat) : increasing S = true ↔ S.Pairwise (· <
   | nil => simp [increasing]
   | cons a l ih => simp [increasing, List.pairwise_cons, ih]
 
+theorem testBit_mask (S : List Nat) (i : Nat) : (mask S).testBit i = true ↔ i ∈ S := by
+  induction S with
+  | nil => simp [mask]
+  | cons c l ih =>
+    simp only [mask, Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq, ih,
+      List.mem_cons]
+    constructor
+    · rintro (h | h)
+      · exact Or.inl h.symm
+      · exact Or.inr h
+    · rintro (h | h)
+      · exact Or.inl h.symm
+      · exact Or.inr h
+
 theorem noLine_iff (n : Nat) (S : List Nat) :
     noLine n S = true ↔ ∀ a ∈ S, ∀ b ∈ S, a < b → third n a b ∉ S := by
-  simp only [noLine, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true', Nat.ble_eq]
+  simp only [noLine, noLineIn, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true', Nat.ble_eq]
   constructor
   · intro h a ha b hb hab hmem
     rcases h a ha b hb with h' | h'
     · omega
-    · rw [List.contains_iff_mem.mpr hmem] at h'
+    · rw [(testBit_mask S _).mpr hmem] at h'
       cases h'
   · intro h a ha b hb
     rcases Nat.lt_or_ge a b with hab | hab
     · right
-      cases hc : S.contains (third n a b) with
+      cases hc : (mask S).testBit (third n a b) with
       | false => rfl
-      | true => exact absurd (List.contains_iff_mem.mp hc) (h a ha b hb hab)
+      | true => exact absurd ((testBit_mask S _).mp hc) (h a ha b hb hab)
     · exact Or.inl hab
 
 /-- **The check is right.** It says yes exactly when the numbers are in range and in order, and the
