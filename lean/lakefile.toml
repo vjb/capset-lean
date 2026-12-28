@@ -1,0 +1,5 @@
+name = "capset"
+defaultTargets = ["CapSet"]
+
+[[lean_lib]]
+name = "CapSet"
