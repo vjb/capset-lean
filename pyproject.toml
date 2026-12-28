@@ -1,0 +1,25 @@
+[project]
+name = "capset-lean"
+version = "0.1.0"
+description = "Search for large cap sets with small evolved programs, check them independently, prove them valid in Lean 4."
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=1.0"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["capset", "checker", "tests"]
+
+[[tool.mypy.overrides]]
+module = "anthropic"
+ignore_missing_imports = true
