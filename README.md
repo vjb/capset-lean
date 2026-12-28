@@ -113,7 +113,7 @@ The tests that run Lean are skipped if Lean isn't installed.
 
 ## More
 
-[Proof of each claim](docs/PROOF.md) · [Lessons learned](LESSONS.md) · [Working on the code](AGENTS.md)
+[Proof for the claims here](docs/PROOF.md) · [Lessons learned](LESSONS.md) · [Guide for coding agents](AGENTS.md) · [Agent skill](.claude/skills/prove-point-set/SKILL.md)
 
 ## Credits and licence
 

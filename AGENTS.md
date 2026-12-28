@@ -17,6 +17,7 @@ code, and proves the result valid in Lean 4.
 | `lean/CapSet/Maximum.lean` | The proof that nothing larger exists in dimensions 1 to 4, written by hand |
 | `lean/CapSet/Results/` | One generated proof per dimension |
 | `results/` | Raw output of real runs |
+| `.claude/skills/prove-point-set/SKILL.md` | Procedure for proving and recording a new point set in Lean 4 |
 
 ## Commands
 
@@ -41,4 +42,4 @@ Python 3.10 or newer, no packages needed. Lean's version is pinned in `lean/lean
 
 ## Making a change
 
-Add a test that fails without the change, run the commands above, and update `docs/PROOF.md` if a claim changed.
+Add a test that fails without the change, run the commands above, and update `docs/PROOF.md` if a claim changed. When adding or regenerating a Lean point-set proof, follow [`.claude/skills/prove-point-set/SKILL.md`](.claude/skills/prove-point-set/SKILL.md).
