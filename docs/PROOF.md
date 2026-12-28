@@ -15,6 +15,7 @@ they came out. The first line of each gives the date, the command and the exact 
 | Candidate programs can't run Python or work without limit | [`tests/test_language.py`](../tests/test_language.py) | `python -m unittest tests.test_language` |
 | Lean's check says yes exactly when the points are a cap set of that size | `check_iff` in [`Basic.lean`](../lean/CapSet/Basic.lean), against the definitions `IsLine` and `IsCapSet` at the top of the file | `cd lean && lake build` |
 | Lean accepts the best evolved set in each dimension and the published 112-point set | [`lean-4.34.1.txt`](../results/lean-4.34.1.txt), 28 December 2026 | `cd lean && lake build` |
+| Nothing larger than 2, 4, 9 or 20 points exists in dimensions 1 to 4 | `maximum_1` to `maximum_4` at the end of [`Maximum.lean`](../lean/CapSet/Maximum.lean). `IsMaximum` says both that a set of that size exists and that no cap set is larger | `cd lean && lake build`, or `python -m unittest tests.test_lean`, which also checks that a wrong maximum is refused |
 | Lean refuses the broken examples | The first four entries of the same file; [`Broken.lean`](../lean/CapSet/Broken.lean) proves three of them are not cap sets | `python -m unittest tests.test_lean` |
 
 ## What the Lean proofs rest on
@@ -26,10 +27,13 @@ refused examples list a fourth axiom, `sorryAx`: that is how Lean marks a proof 
 
 ## Known best sizes
 
-2, 4, 9, 20, 45 and 112 for dimensions 1 to 6 are published results. This project does not prove them.
+2, 4, 9, 20, 45 and 112 for dimensions 1 to 6 are published results. This project proves the first four in Lean, and
+takes 45 and 112 from the papers.
 
 - All six are in Table 1 of Follett et al., [Partitions of AG(4,3) into maximal caps](https://arxiv.org/abs/1302.4703),
   and in [OEIS A090245](https://oeis.org/A090245).
+- The counting argument used in `Maximum.lean` for dimensions 3 and 4: Davis and Maclagan, [The Card Game
+  SET](https://doi.org/10.1007/BF02984846), *The Mathematical Intelligencer* 25, 2003.
 - Dimension 4: Pellegrino, *Matematiche* 25, 1970. Dimension 5: Edel, Ferret, Landjev and Storme,
   *J. Combinatorial Theory A* 99, 2002.
 - Dimension 6: Potechin, [Maximal caps in AG(6,3)](https://doi.org/10.1007/s10623-007-9132-z), *Designs, Codes and

@@ -1,5 +1,6 @@
 import CapSet.Basic
 import CapSet.Broken
+import CapSet.Maximum
 import CapSet.Published.N6
 import CapSet.Results.N1
 import CapSet.Results.N2

@@ -53,7 +53,8 @@ def run_lean(source: Path) -> tuple[bool, str]:
     """Check one file with the pinned Lean. Returns whether it was accepted, and Lean's output."""
     if shutil.which("lake") is None:
         raise RuntimeError("Lean is not installed; see https://lean-lang.org/install/")
-    subprocess.run(["lake", "build", "CapSet.Basic"], cwd=LEAN_DIR, check=True, capture_output=True)
+    imports = re.findall(r"^import (\S+)", source.read_text(encoding="utf-8"), re.M)
+    subprocess.run(["lake", "build", *imports], cwd=LEAN_DIR, check=True, capture_output=True)
     done = subprocess.run(
         ["lake", "env", "lean", str(source.resolve())],
         cwd=LEAN_DIR, capture_output=True, text=True, encoding="utf-8",
@@ -97,7 +98,12 @@ def write_proofs(results: Path) -> list[Path]:
     return sorted(files)
 
 
+# Proves that nothing larger exists in dimensions 1 to 4. Written by hand, unlike the files below.
+MAXIMUM = LEAN_DIR / "CapSet" / "Maximum.lean"
+
+
 def proof_files() -> list[Path]:
+    """The generated proofs, one set each."""
     return sorted((LEAN_DIR / "CapSet" / "Results").glob("*.lean")) + sorted(
         (LEAN_DIR / "CapSet" / "Published").glob("*.lean")
     )
@@ -129,6 +135,6 @@ def certify(out: Path) -> bool:
                 origin = f"DELIBERATELY BROKEN: {name}."
                 path.write_text(lean_source(n, size, pts, origin), encoding="utf-8")
                 report(f"broken example, {name}", path, expected=False)
-        for path in proof_files():
+        for path in [*proof_files(), MAXIMUM]:
             report(path.relative_to(LEAN_DIR).as_posix(), path, expected=True)
     return as_expected

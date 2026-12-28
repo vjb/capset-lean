@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from capset.prove import BROKEN, LEAN_DIR, code, lean_source, proof_files, run_lean
+from capset import KNOWN_BEST
+from capset.prove import BROKEN, LEAN_DIR, MAXIMUM, code, lean_source, proof_files, run_lean
 from capset.published import cap_112
 from checker.check import find_fault
 
@@ -36,6 +37,11 @@ class ProofFiles(unittest.TestCase):
         self.assertEqual([p.stem for p in proofs], ["N1", "N2", "N3", "N4", "N5", "N6"])
         for path in proofs:
             self.assertIn(path.read_text(encoding="utf-8"), found, path.name)
+
+    def test_the_proved_maximums_are_the_known_best_sizes(self) -> None:
+        source = MAXIMUM.read_text(encoding="utf-8")
+        stated = {int(n): int(m) for n, m in re.findall(r"IsMaximum (\d) (\d+) :=", source)}
+        self.assertEqual(stated, {n: KNOWN_BEST[n] for n in range(1, 5)})
 
     def test_published_set_is_valid_and_labelled(self) -> None:
         self.assertIsNone(find_fault({"n": 6, "size": 112, "points": cap_112()}))
@@ -74,6 +80,26 @@ class LeanRuns(unittest.TestCase):
                 listed = re.search(r"depends on axioms: \[(.*?)\]", output, re.S)
                 assert listed is not None, output
                 self.assertLessEqual({a.strip() for a in listed[1].split(",")}, STANDARD)
+
+    def test_no_larger_set_is_proved_for_dimensions_1_to_4(self) -> None:
+        accepted, output = run_lean(MAXIMUM)
+        self.assertTrue(accepted, output)
+        listed = dict(re.findall(r"'CapSet\.(\w+)' depends on axioms: \[(.*?)\]", output, re.S))
+        self.assertEqual(sorted(listed), [f"maximum_{n}" for n in range(1, 5)])
+        for name, axioms in listed.items():
+            self.assertLessEqual({a.strip() for a in axioms.split(",")}, STANDARD, name)
+
+    def test_a_wrong_maximum_is_refused(self) -> None:
+        source = MAXIMUM.read_text(encoding="utf-8")
+        for right, wrong in (("4 20", "4 19"), ("3 9", "3 10")):
+            with self.subTest(wrong), tempfile.TemporaryDirectory() as folder:
+                self.assertIn(f"IsMaximum {right} :=", source)
+                path = Path(folder) / "Wrong.lean"
+                changed = source.replace(f"IsMaximum {right} :=", f"IsMaximum {wrong} :=")
+                path.write_text(changed, encoding="utf-8")
+                accepted, output = run_lean(path)
+                self.assertFalse(accepted)
+                self.assertIn("mismatch", output)
 
 
 if __name__ == "__main__":
