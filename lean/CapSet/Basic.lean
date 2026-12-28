@@ -41,7 +41,7 @@ def increasing : List Nat → Bool
   | a :: l => l.all (fun b => Nat.blt a b) && increasing l
 
 /-- The whole set as one number: bit `c` is 1 when `c` is in the list. Looking up a point is then a
-single step for the kernel, where searching the list needed too much memory in dimension 6. -/
+single step for the kernel. Searching the list instead did not finish in dimension 6. -/
 def mask : List Nat → Nat
   | [] => 0
   | c :: l => 2 ^ c ||| mask l

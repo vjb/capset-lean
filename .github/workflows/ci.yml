@@ -35,3 +35,5 @@ jobs:
         working-directory: lean
       - name: Accept the saved proofs, refuse the broken ones
         run: python -m unittest tests.test_lean -v
+      - name: Search and prove in one go
+        run: python -m capset find --n 4 --prove
