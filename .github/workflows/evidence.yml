@@ -1,0 +1,44 @@
+# Makes the saved results. Started by hand; the raw output is kept as an artifact.
+name: evidence
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [compare, certify]
+        required: true
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: inputs.task == 'compare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m capset compare --out results/new/compare-2000.jsonl --budget 2000 --seeds 10
+      - run: python -m capset summary results/new/compare-2000.jsonl
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: compare
+          path: results/new
+  certify:
+    if: inputs.task == 'certify'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: ./.github/actions/lean
+      - run: python -m capset certify --out results/lean-new.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: certify
+          path: results/lean-new.txt

@@ -1,0 +1,37 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ruff==0.17.8 mypy==2.5.0
+      - run: ruff check . && ruff format --check .
+      - run: mypy
+      - run: python -m unittest
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: ./.github/actions/lean
+      - name: Build every proof
+        run: lake build
+        working-directory: lean
+      - name: Accept the saved proofs, refuse the broken ones
+        run: python -m unittest tests.test_lean -v
