@@ -13,9 +13,8 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from typing import Union
 
-Expr = Union[int, str, tuple["Expr", ...]]
+Expr = int | str | tuple["Expr", ...]
 Point = tuple[int, ...]
 
 MAX_TEXT = 2000

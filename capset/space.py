@@ -9,18 +9,18 @@ from __future__ import annotations
 
 import random
 from collections.abc import Callable, Iterable
-from functools import lru_cache
+from functools import cache
 from itertools import product
 
 from .language import Point
 
 
-@lru_cache(maxsize=None)
+@cache
 def points(n: int) -> tuple[Point, ...]:
     return tuple(product(range(3), repeat=n))
 
 
-@lru_cache(maxsize=None)
+@cache
 def third_table(n: int) -> tuple[tuple[int, ...], ...]:
     """table[a][b] is the index of the point that completes a line with a and b."""
     if n == 0:

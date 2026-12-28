@@ -39,7 +39,8 @@ def find_fault(claim: object) -> str | None:
     if len(vectors) != size:
         return f"false size: claims {size} points but lists {len(vectors)}"
     for a, b, c in combinations(range(len(vectors)), 3):
-        if all((x + y + z) % 3 == 0 for x, y, z in zip(vectors[a], vectors[b], vectors[c])):
+        columns = zip(vectors[a], vectors[b], vectors[c], strict=True)
+        if all((x + y + z) % 3 == 0 for x, y, z in columns):
             return f"line found: {pts[a]} {pts[b]} {pts[c]}"
     return None
 

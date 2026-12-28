@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 from .language import (
     ARITHMETIC,
@@ -151,7 +151,7 @@ class ClaudeProposer:
     works and nothing about the service or how good its programs would be.
     """
 
-    def __init__(self, model: str = "claude-opus-5-6", client: object | None = None) -> None:
+    def __init__(self, model: str = "claude-opus-5-6", client: Any = None) -> None:
         if client is None:
             import anthropic
 
@@ -161,7 +161,7 @@ class ClaudeProposer:
 
     def propose(self, parents: Sequence[Scored]) -> str:
         examples = "\n".join(f"size {p.size}: {p.program}" for p in parents) or "(none yet)"
-        response = self.client.beta.messages.create(  # type: ignore[attr-defined]
+        response = self.client.beta.messages.create(
             model=self.model,
             max_tokens=16000,
             output_config={"effort": "medium"},
