@@ -8,6 +8,8 @@ each direction, 0, 1 and 2, where walking off one side brings you back on the ot
 cap set has 4 points, for example `00 01 10 11`. Adding `20` would break it, because `00 10 20` is a line. In four
 dimensions the largest has 20 points out of 81, and beyond six dimensions the answer is not known.
 
+<img src="docs/demo.svg" alt="Recording of a search in four dimensions. The best set grows to 16, 18 and 20 points, the checker fails to break it, and Lean accepts the proof." width="780">
+
 ## Try it
 
 You need Python 3.10 or newer and nothing else.
