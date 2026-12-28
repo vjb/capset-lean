@@ -1,7 +1,6 @@
 # capset-lean
 
-Small programs search for large cap sets, a separate checker tries to break each result, and the Lean 4 proof
-assistant proves the winner is valid.
+Small programs search for large cap sets, a separate checker tries to break each result, and Lean 4, a math proof checker, proves the winner is valid.
 
 A cap set is a collection of points with no three on a line. The points live on a grid with only three positions in
 each direction, 0, 1 and 2, where walking off one side brings you back on the other. In two dimensions the largest
@@ -12,20 +11,20 @@ dimensions the largest has 20 points out of 81, and beyond six dimensions the an
 
 You need Python 3.10 or newer and nothing else.
 
-    git clone https://github.com/vjb/capset-lean
-    cd capset-lean
-    python -m capset find --n 4
+```sh
+git clone https://github.com/vjb/capset-lean.git
+cd capset-lean
+python -m capset find --n 4
+```
 
-It took about a second on a laptop. You should see the best set grow to 16, 18 and then 20 points, the known best for
-four dimensions, with the checker's verdict each time. The result is saved in `out/cap_4.json`.
+It took about a second on a laptop. You should see the best set grow to 16, 18 and then 20 points, the known best for four dimensions, with the checker's verdict each time. Coordinate numbers inside the printed program wrap around the dimension (so `(x 5)` reads coordinate 1 in four dimensions), and the result is saved in `out/cap_4.json`.
 
-With [Lean](https://lean-lang.org/install/) installed, add `--prove` to finish with a proof. The first time, Lean
-downloads the version this project uses.
+With [Lean](https://lean-lang.org/install/) installed, add `--prove` to finish with a proof; Lean prints the three standard math axioms the proof depends on before the final verdict. The first time, Lean downloads the version this project uses.
 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     P["Propose<br/>write a small scoring program"] --> B["Build<br/>take points from highest score down"]
     B --> C{"Try to break<br/>separate checker looks for a line"}
     C -- "holds" --> L{"Prove in Lean<br/>kernel checks the proof"}
@@ -48,7 +47,7 @@ three points. Once a set reaches the known best size, `--prove` sends it to Lean
 one sends the search back to proposing. Lean also holds a proof that its own check matches the mathematical definition
 of a cap set, so the final "yes" rests on Lean's small core and not on this project's Python.
 
-## How far it gets
+### How far it gets
 
 Each method built 2,000 sets with each of 10 random seeds. The table shows the largest set found, with the median over
 the seeds in brackets.
@@ -77,7 +76,9 @@ the results come from it.
 
 ## Tests
 
-    python -m unittest
+```sh
+python -m unittest
+```
 
 The tests that run Lean are skipped if Lean isn't installed.
 

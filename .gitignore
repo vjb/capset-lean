@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .lake/
+lean/lake-manifest.json
 .mypy_cache/
 .ruff_cache/
 /out/
